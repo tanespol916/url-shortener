@@ -1,0 +1,101 @@
+# Go URL Shortener + Analytics
+
+Mini URL Shortener API คล้าย bit.ly เขียนด้วย **Go + Gin + GORM + SQLite**  
+รองรับการสร้าง short URL, redirect, และเก็บสถิติการเข้าถึง
+
+---
+
+## 💡 Features
+
+- `POST /shorten` → สร้าง short URL จาก URL ยาว
+- `GET /:code` → redirect ไปยัง URL จริง + update analytics
+- `GET /stats/:code` → ดูจำนวนคลิก, วันที่สร้าง, วันล่าสุดที่เข้าถึง
+
+---
+
+## 🛠️ Tech Stack
+
+- Go 1.25+
+- Gin (HTTP router)
+- GORM (ORM)
+- SQLite (database)
+
+---
+
+## 📂 Project Structure
+
+go-url-shortener/
+├── main.go
+├── database/
+│ └── setup.go
+├── models/
+│ └── url.go
+├── controllers/
+│ ├── shorten.go
+│ └── stats.go
+└── routes/
+└── routes.go
+
+
+---
+
+## 🚀 Installation & Run
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/yourusername/go-url-shortener.git
+cd go-url-shortener
+###2. Install dependencies
+go mod tidy
+###3. Run server
+go run main.go
+Server จะรันที่ http://localhost:8080
+
+
+
+🔧 API Usage
+1. สร้าง Short URL
+
+Method: POST
+
+URL: http://localhost:8080/shorten
+
+Body (JSON):
+
+{
+  "url": "https://www.youtube.com"
+}
+
+Response ตัวอย่าง:
+
+{
+  "short_url": "http://localhost:8080/Ab12Cd",
+  "original": "https://www.youtube.com",
+  "created_at": "2025-11-08T12:00:00Z"
+}
+
+2. Redirect
+
+Method: GET
+
+URL: http://localhost:8080/Ab12Cd
+
+จะ redirect ไปยัง URL จริง
+
+
+3. ดู Stats
+
+Method: GET
+
+URL: http://localhost:8080/stats/Ab12Cd
+
+Response ตัวอย่าง:
+
+{
+  "code": "Ab12Cd",
+  "original": "https://www.kmitl.ac.th",
+  "visits": 1,
+  "created_at": "2025-11-08T12:00:00Z",
+  "last_access": "2025-11-08T12:05:00Z"
+}
